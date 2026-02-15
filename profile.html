@@ -2,366 +2,1276 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <title>Profile | PT. Mahaka Teknokom Solusindo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Profile | PT. Mahaka Teknokom Solusindo</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=MuseoModerno:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
       rel="stylesheet"
     />
 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+          },
+          extend: {
+            colors: {
+              darkTitle: "#F8FAFC",
+              darkBody: "#CBD5E1",
+              lightTitle: "#0B1F3B",
+              lightBody: "#334155",
+              navy: "#0B1F3B",
+              navySoft: "#1E3A5F",
+            },
+          },
+        },
+      };
+    </script>
+
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Inter", sans-serif;
+      /* ===== BASE & SCROLL ===== */
+      @media (min-width: 768px) {
+        html {
+          scroll-snap-type: y proximity;
+        }
+      }
+
+      html {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-behavior: smooth;
+      }
+
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar {
+        display: none;
       }
 
       body {
-        background: #020b1c;
-        color: #ffffff;
+        cursor: none;
+        overflow-x: hidden;
       }
 
-      /* ===== NAVBAR ===== */
-      .navbar {
-        position: absolute;
+      @media (max-width: 768px) {
+        body {
+          cursor: auto;
+        }
+      }
+
+      .snap-section {
+        scroll-snap-align: start;
+      }
+
+      /* ===== CUSTOM CURSOR ===== */
+      #cursor-dot {
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: #2e5f94;
+        border-radius: 999px;
+        pointer-events: none;
+        z-index: 1000;
+        transform: translate(-50%, -50%);
+        transition: background 0.3s ease;
+      }
+
+      #cursor-ring {
+        position: fixed;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(46, 95, 148, 0.45);
+        border-radius: 999px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          border 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .cursor-hover #cursor-ring {
+        width: 68px;
+        height: 68px;
+        background: rgba(46, 95, 148, 0.08);
+        border-color: rgba(46, 95, 148, 0.9);
+      }
+
+      .cursor-text {
+        position: fixed;
         top: 0;
         left: 0;
-        width: 100%;
-        padding: 25px 80px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        z-index: 10;
-      }
-
-      .navbar img {
-        height: 70px;
-      }
-
-      .navbar ul {
-        list-style: none;
-        display: flex;
-        gap: 30px;
-      }
-
-      .navbar ul li a {
-        text-decoration: none;
-        color: #dbe7ff;
-        font-size: 14px;
-        transition: 0.3s;
-      }
-
-      .navbar ul li a:hover {
-        color: #00b4ff;
-      }
-
-      /* ===== HERO ===== */
-      .hero {
-        min-height: 100vh;
-        background: linear-gradient(
-            to bottom,
-            rgba(3, 12, 35, 0.75),
-            rgba(3, 12, 35, 0.95)
-          ),
-          url("img/bg-profile.png") center/cover no-repeat;
-        padding-top: 140px;
-        padding-bottom: 80px;
-      }
-
-      .hero-content {
-        max-width: 1100px;
-        margin: auto;
-        padding: 0 20px;
-        text-align: center;
-      }
-
-      .hero h1 {
-        font-size: 42px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-
-      .hero h2 {
-        font-size: 28px;
-        margin-top: 6px;
-        font-weight: 600;
-      }
-
-      .hero p {
-        margin: 18px auto;
-        font-size: 14px;
-        max-width: 650px;
-        color: #cdd9f5;
-        line-height: 1.7;
-      }
-
-      .hero .btn {
-        display: inline-block;
-        margin-top: 12px;
-        padding: 12px 36px;
-        background: #00b4ff;
-        color: #ffffff;
-        border-radius: 30px;
-        text-decoration: none;
-        font-size: 14px;
-        transition: 0.3s;
-      }
-
-      .hero .btn:hover {
-        box-shadow: 0 0 25px #00b4ff;
-      }
-
-      /* ===== INFO CARD ===== */
-      .info-card {
-        background: #f6f8fc;
-        color: #0b1b3a;
-        max-width: 900px;
-        margin: 50px auto 0;
-        border-radius: 10px;
-        display: flex;
-        gap: 20px;
-        padding: 20px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-        text-align: left;
-      }
-
-      .info-card img {
-        width: 220px;
-        border-radius: 6px;
-        object-fit: cover;
-      }
-
-      .info-card p {
-        font-size: 13px;
-        line-height: 1.7;
-        color: #2b3a55;
-      }
-
-      /* ===== ABOUT SECTION ===== */
-      .about-section {
-        margin-top: 60px;
-        display: grid;
-        grid-template-columns: 1.3fr 1fr;
-        gap: 40px;
-        text-align: left;
-      }
-
-      .about-block {
-        margin-bottom: 28px;
-      }
-
-      .about-section h4 {
-        font-size: 20px;
-        font-weight: 700;
-        margin-bottom: 10px;
-        position: relative;
-        padding-left: 12px;
-      }
-
-      .about-section h4::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 3px;
-        width: 4px;
-        height: 14px;
-        background: #00b4ff;
-        border-radius: 2px;
-      }
-
-      .about-section p {
-        font-size: 18px;
-        line-height: 1.7;
-        color: #cdd9f5;
-        margin-bottom: 10px;
-      }
-
-      /* ===== CORE SERVICES ===== */
-      .about-right ul {
-        list-style: none;
-      }
-
-      .about-right li {
-        background: rgba(255, 255, 255, 0.06);
-        padding: 16px;
-        border-radius: 8px;
-        margin-bottom: 16px;
-      }
-
-      .about-right li b {
-        display: block;
-        font-size: 13px;
-        margin-bottom: 6px;
-        color: #ffffff;
-      }
-
-      .about-right li span {
+        pointer-events: none;
+        z-index: 100001;
+        color: #fff;
         font-size: 12px;
-        color: #cdd9f5;
-        line-height: 1.6;
-        display: block;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+        transition: opacity 0.2s ease, transform 0.25s ease;
       }
-      /* ===== ABOUT BOTTOM ===== */
-     /* ===== ABOUT SECTION ===== */
 
+      .cursor-show-text .cursor-text {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
 
-/* ===== ABOUT BOTTOM (FIX RAPI) ===== */
-.about-bottom {
-  margin-top: 10px; /* DEKAT DENGAN ATAS */
-  text-align: left;
-}
-
-.about-bottom h4 {
-  font-size: 20px;
-  font-weight: 700;
-  position: relative;
-  padding-left: 14px;
-  margin-bottom: 12px;
-}
-
-.about-bottom h4::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 3px;
-  width: 4px;
-  height: 16px;
-  background: #00b4ff;
-  border-radius: 2px;
-}
-
-/* INI KUNCI UTAMA */
-.about-bottom-text {
-  padding-left: 14px; /* SEJAJAR DENGAN ISI ABOUT US */
-  max-width: 720px;
-}
-
-.about-bottom-text p {
-  font-size: 18px;
-  line-height: 1.7;
-  color: #cdd9f5;
-  margin-bottom: 10px;
-}
-
-
-
-      /* ===== RESPONSIVE ===== */
-      @media (max-width: 900px) {
-        .info-card {
-          flex-direction: column;
-          text-align: center;
+      @media (max-width: 768px) {
+        #cursor-dot,
+        #cursor-ring,
+        .cursor-text {
+          display: none;
         }
+      }
 
-        .info-card img {
-          width: 100%;
-        }
+      a,
+      button,
+      input,
+      textarea,
+      select,
+      label {
+        cursor: none !important;
+      }
 
-        .about-section {
-          grid-template-columns: 1fr;
+      /* ===== NAVBAR REVISED: NO BG, NO BLUR ===== */
+      .navbar {
+        transition: color 0.4s ease; /* Transisi warna teks saja */
+        background: transparent !important; /* Hapus latar belakang permanen */
+        backdrop-filter: none !important; /* Hapus blur permanen */
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .navbar.nav-dark {
+        --nav-text: #f8fafc;
+        --nav-sub: #cbd5e1;
+      }
+
+      .navbar.nav-light {
+        --nav-text: #0b1f3b;
+        --nav-sub: #334155;
+      }
+
+      .nav-link,
+      .logo-title {
+        color: var(--nav-text);
+      }
+
+      .logo-sub {
+        color: var(--nav-sub);
+      }
+
+      .nav-link {
+        position: relative;
+        padding-bottom: 8px;
+        cursor: pointer;
+        transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .nav-inner {
+        transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .magnetic {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #navIndicator {
+        height: 4px;
+        bottom: -2px;
+        border-radius: 1000px;
+        filter: blur(0.4px);
+        transition: left 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+          width 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .navbar.nav-light #navIndicator {
+        background: #0b1f3b; /* Warna solid untuk indikator di area terang */
+        box-shadow: 0 0 14px rgba(11, 31, 59, 0.3);
+      }
+
+      .navbar.nav-dark #navIndicator {
+        background: #f8fafc; /* Warna solid untuk indikator di area gelap */
+        box-shadow: 0 0 14px rgba(248, 250, 252, 0.5);
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes heroIn {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
         }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-hero {
+        animation: heroIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 1.2s ease,
+          transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .delay-1 {
+        transition-delay: 0.15s;
+      }
+      .delay-2 {
+        transition-delay: 0.35s;
+      }
+      .delay-3 {
+        transition-delay: 0.6s;
+      }
+
+      @keyframes scanMove {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(250%);
+        }
+      }
+
+      .animate-scan {
+        animation: scanMove 6s linear infinite;
       }
     </style>
   </head>
 
-  <body>
-    <!-- NAVBAR -->
-    <nav class="navbar">
-      <img src="img/logo-white.png" alt="Teknokom" />
-      <ul>
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="profile.html">Profile</a></li>
-        <li><a href="#">Layanan</a></li>
-        <li><a href="#">Kontak</a></li>
-      </ul>
-    </nav>
+  <body class="bg-[#020b1c] text-white font-sans">
+    <header
+      id="mainHeader"
+      class="navbar fixed top-0 left-0 w-full z-[9999] pointer-events-auto"
+    >
+      <div
+        class="nav-inner max-w-7xl mx-auto px-6 md:px-12 py-2 md:py-4 flex items-center justify-between transition-colors duration-500 relative"
+      >
+        <a
+          href="index.html"
+          data-no-indicator
+          class="flex items-center gap-3 relative z-[10001]"
+        >
+          <img
+            src="img/logo.png"
+            alt="TEKNOKOM Logo"
+            class="w-[150px] h-[99px] object-contain cursor-pointer"
+          />
+        </a>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-content">
-        <h1>PT. MAHAKA TEKNOKOM</h1>
-        <h2>SOLUSINDO</h2>
+        <nav class="relative hidden md:block">
+          <div class="relative flex gap-10 text-sm font-medium">
+            <a href="index.html#dashboard" class="nav-link magnetic"
+              ><span>Dashboard</span></a
+            >
+            <a href="index.html#section-2" class="nav-link magnetic"
+              ><span class="nav-text">Profile</span></a
+            >
+            <a href="index.html#service" class="nav-link magnetic"
+              ><span>Our Service</span></a
+            >
+            <a href="index.html#contact" class="nav-link magnetic"
+              ><span>Contact Us</span></a
+            >
+            <span
+              id="navIndicator"
+              class="absolute bottom-0 left-0 rounded-full"
+            ></span>
+          </div>
+        </nav>
 
-        <p>
-          Managed Security Services Built for Operational Resiliency. Reducing
-          cyber risk through proactive, automated, and measurable security
-          operations.
-        </p>
+        <button
+          id="mobileMenuBtn"
+          class="md:hidden relative z-[10002] w-10 h-10 flex flex-col justify-center gap-1.5 items-end group focus:outline-none text-current p-1"
+        >
+          <span
+            id="bar1"
+            class="w-7 h-0.5 bg-current transition-all duration-300 origin-center rounded-full"
+          ></span>
+          <span
+            id="bar2"
+            class="w-5 h-0.5 bg-current transition-all duration-300 rounded-full"
+          ></span>
+          <span
+            id="bar3"
+            class="w-7 h-0.5 bg-current transition-all duration-300 origin-center rounded-full"
+          ></span>
+        </button>
 
-        <a href="index.html" class="btn">Kembali ke Beranda</a>
+        <div
+          id="mobileMenuOverlay"
+          class="absolute top-full right-0 mt-2 w-64 bg-[#0b1f3b] border border-white/10 rounded-2xl shadow-2xl p-6 flex flex-col gap-4 origin-top-right transition-all duration-300 transform opacity-0 scale-95 pointer-events-none z-[10000]"
+        >
+          <nav class="flex flex-col gap-4 text-left">
+            <a
+              href="index.html#dashboard"
+              class="mobile-link text-lg font-semibold text-white/90 hover:text-blue-400 hover:pl-2 transition-all duration-300 border-b border-white/10 pb-2"
+              >Dashboard</a
+            >
+            <a
+              href="index.html#section-2"
+              class="mobile-link text-lg font-semibold text-white/90 hover:text-blue-400 hover:pl-2 transition-all duration-300 border-b border-white/10 pb-2"
+              >Profile</a
+            >
+            <a
+              href="index.html#service"
+              class="mobile-link text-lg font-semibold text-white/90 hover:text-blue-400 hover:pl-2 transition-all duration-300 border-b border-white/10 pb-2"
+              >Our Service</a
+            >
+            <a
+              href="index.html#contact"
+              class="mobile-link text-lg font-semibold text-white/90 hover:text-blue-400 hover:pl-2 transition-all duration-300"
+              >Contact Us</a
+            >
+          </nav>
+        </div>
+      </div>
+    </header>
 
-        <!-- INFO CARD -->
-        <div class="info-card">
-          <img src="img/server.png" alt="Server" />
-          <p>
-            <b>Teknokom</b> is Indonesia’s Premier Managed Security Service
-            Provider (MSSP), simply put, we are your company’s “Digital Security
-            Force”. <br /><br />
-            We are not just an IT vendor that fixes broken computers; we are a
-            strategic partner that manages, monitors, and secures your entire
-            technology infrastructure 24/7.
+    <main class="flex-grow">
+      <div id="cursor-dot"></div>
+      <div id="cursor-ring"></div>
+      <div class="cursor-text"></div>
+
+      <section
+        id="section-2"
+        class="pt-32 pb-20 md:pt-44 md:pb-36 bg-cover bg-center section-light snap-section"
+        data-cursor-bg="dark"
+        style="
+          background-image: linear-gradient(
+              to bottom,
+              rgba(3, 12, 35, 0.85),
+              rgba(3, 12, 35, 0.95)
+            ),
+            url('img/bg-profile.png');
+        "
+      >
+        <br /><br /><br /><br />
+        <div class="max-w-[1100px] mx-auto px-6 text-center">
+          <h1 class="text-[32px] md:text-[52px] font-extrabold leading-tight">
+            PT. MAHAKA TEKNOKOM SOLUSINDO
+          </h1>
+
+          <p
+            class="text-white/90 max-w-[780px] mx-auto mt-6 md:mt-8 text-[16px] md:text-[19px] leading-relaxed"
+          >
+            Managed Security Services Built for Operational Resiliency. Reducing
+            cyber risk through proactive, automated, and measurable security
+            operations.
+          </p>
+
+          <a
+            href="#about"
+            class="mt-8 md:mt-12 inline-block px-8 py-3 md:px-10 md:py-4 bg-gradient-to-r from-[#0A142F] to-[#2E5F94] rounded-full font-semibold text-white shadow-[0_10px_30px_rgba(46,95,148,0.35)] hover:brightness-110 hover:scale-105 transition text-sm md:text-base"
+          >
+            Read More
+          </a>
+        </div>
+        <br />
+        <div
+          class="max-w-[1100px] mx-auto px-6 mt-16 md:mt-24"
+          data-cursor-bg="light"
+        >
+          <div
+            class="bg-white rounded-3xl p-6 md:p-10 flex flex-col md:flex-row gap-6 md:gap-8 items-center shadow-2xl"
+          >
+            <img
+              src="img/server.png"
+              class="w-full md:w-[280px] h-[200px] md:h-auto rounded-2xl object-cover"
+              alt="Server Infrastructure"
+            />
+            <p
+              class="text-[#0A142F] text-[16px] md:text-[18px] leading-relaxed text-center md:text-left"
+            >
+              <strong class="text-[#0B1F3B] font-bold">Teknokom</strong> is
+              Indonesia's Premier Managed Security Service Provider (MSSP),
+              acting as your company's Digital Security Force.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="section-2"
+        class="py-20 md:py-32 section-light snap-section"
+        data-cursor-bg="dark"
+      >
+        <div
+          class="max-w-[1200px] mx-auto px-6 grid lg:grid-cols-2 gap-12 md:gap-20"
+        >
+          <div class="space-y-12 md:space-y-20">
+            <div class="reveal delay-1">
+              <h2
+                class="text-[28px] md:text-[36px] font-extrabold mb-4 md:mb-6 text-white"
+              >
+                About Us
+              </h2>
+              <p
+                class="text-white/85 text-[16px] md:text-[18px] leading-relaxed"
+              >
+                We are an IT Services company specializing in Cyber Security and
+                IT Infrastructure Management. Founded in 2019, we've grown to
+                become a trusted partner for mission-critical operations.
+              </p>
+            </div>
+
+            <div class="reveal delay-2">
+              <h2
+                class="text-[28px] md:text-[36px] font-extrabold mb-4 md:mb-6 text-white"
+              >
+                Why We Are Different
+              </h2>
+              <p
+                class="text-white/85 text-[16px] md:text-[18px] leading-relaxed"
+              >
+                We translate complex technology into business-driven solutions,
+                ensuring your security infrastructure directly supports your
+                operational goals.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal delay-3">
+            <h2
+              class="text-[28px] md:text-[36px] font-extrabold mb-8 md:mb-10 text-white"
+            >
+              Our Core Services
+            </h2>
+            <div class="space-y-6">
+              <div
+                class="bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/10 hover:bg-white/15 transition"
+              >
+                <h3
+                  class="font-bold text-[18px] md:text-[20px] mb-4 text-white"
+                >
+                  Security
+                </h3>
+                <ul class="space-y-2 text-white/80 text-[15px] md:text-[16px]">
+                  <li class="flex items-start gap-3">
+                    <span class="text-blue-400 mt-1">✓</span>
+                    <span>Vulnerability Assessment</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-blue-400 mt-1">✓</span>
+                    <span>Endpoint Protection</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-blue-400 mt-1">✓</span>
+                    <span>Server Hardening</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/10 hover:bg-white/15 transition"
+              >
+                <h3
+                  class="font-bold text-[18px] md:text-[20px] mb-3 text-white"
+                >
+                  Managed Services
+                </h3>
+                <p class="text-white/80 text-[15px] md:text-[16px]">
+                  End-to-end IT operations management with 24/7 monitoring
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="section-2"
+        class="py-20 md:py-32 bg-gradient-to-b from-slate-50 to-slate-100 text-[#0A142F] section-dark snap-section"
+        data-cursor-bg="light"
+      >
+        <div class="max-w-[1100px] mx-auto px-6 text-center">
+          <p
+            class="text-[18px] md:text-[20px] font-medium mb-4 md:mb-6 text-[#2E5F94]"
+          >
+            Our Vision
+          </p>
+          <h2
+            class="text-[32px] md:text-[48px] font-extrabold mb-6 md:mb-8 leading-tight"
+          >
+            "Simplifying Technology,<br class="hidden md:block" />
+            Empowering People."
+          </h2>
+          <p
+            class="text-[16px] md:text-[20px] max-w-[900px] mx-auto text-[#334155] leading-relaxed"
+          >
+            We believe advanced technology does not have to be complex. Our
+            mission is to make enterprise-grade security accessible and
+            manageable.
           </p>
         </div>
+      </section>
 
-       <!-- ABOUT SECTION -->
-<div class="about-section">
-    <!-- LEFT -->
-    <div class="about-left">
-      <div class="about-block">
-        <h4>About Us</h4>
-        <p>
-          We are an IT Services company specializing in Cyber Security and
-          IT Infrastructure Management.
+      <section
+        class="py-20 md:py-32 bg-gradient-to-b from-[#0A142F] to-[#020B1E] section-light snap-section"
+        data-cursor-bg="dark"
+      >
+        <div
+          class="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-12 md:gap-20 items-center"
+        >
+          <div class="order-2 md:order-1 max-w-[520px] space-y-8 md:space-y-10">
+            <div class="reveal delay-1">
+              <p
+                class="font-bold text-[18px] md:text-[20px] text-white mb-2 md:mb-3"
+              >
+                Proactive Protection
+              </p>
+              <p
+                class="text-white/80 text-[16px] md:text-[17px] leading-relaxed"
+              >
+                Preventing issues before they occur through continuous
+                monitoring and threat intelligence.
+              </p>
+            </div>
+            <div class="reveal delay-2">
+              <p
+                class="font-bold text-[18px] md:text-[20px] text-white mb-2 md:mb-3"
+              >
+                Operational Excellence
+              </p>
+              <p
+                class="text-white/80 text-[16px] md:text-[17px] leading-relaxed"
+              >
+                Ensuring stability and reliability of IT infrastructure with
+                zero-downtime commitment.
+              </p>
+            </div>
+            <div class="reveal delay-3">
+              <p
+                class="font-bold text-[18px] md:text-[20px] text-white mb-2 md:mb-3"
+              >
+                Trusted Partnership
+              </p>
+              <p
+                class="text-white/80 text-[16px] md:text-[17px] leading-relaxed"
+              >
+                Acting as an extension of clients' internal teams with full
+                transparency.
+              </p>
+            </div>
+          </div>
+
+          <div class="order-1 md:order-2 flex md:justify-end">
+            <div class="max-w-[520px] text-left md:text-right">
+              <p class="tracking-[0.2em] text-white/60 mb-4 text-sm uppercase">
+                Our Mission
+              </p>
+              <h2
+                class="text-[32px] md:text-[44px] font-extrabold leading-tight"
+              >
+                "Protecting Systems.<br />
+                Ensuring Continuity.<br />
+                Building Trust."
+              </h2>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="section-2"
+        class="py-20 md:py-32 bg-gradient-to-b from-slate-100 to-slate-50 text-[#0A142F] section-dark snap-section"
+        data-cursor-bg="light"
+      >
+        <div class="max-w-[1200px] mx-auto px-6">
+          <div class="text-center mb-16 md:mb-28">
+            <h2 class="text-[32px] md:text-[48px] font-extrabold tracking-wide">
+              HOW WE WORK
+            </h2>
+            <p class="text-[17px] md:text-[19px] mt-3 text-[#334155]">
+              Our Approach
+            </p>
+          </div>
+
+          <div class="relative">
+            <div
+              class="hidden md:block absolute inset-x-0 top-1/2 -translate-y-1/2 h-[3px] bg-gradient-to-r from-[#0A142F]/20 via-[#2E5F94]/40 to-[#0A142F]/20"
+            ></div>
+
+            <div
+              class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-0 text-center relative z-10"
+            >
+              <div class="flex flex-col items-center reveal delay-1">
+                <div
+                  class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-[#0A142F] to-[#2E5F94] grid place-items-center shadow-xl overflow-hidden"
+                >
+                  <img
+                    src="img/audit.png"
+                    alt="Audit & Discovery"
+                    class="w-1/2 h-1/2 object-contain"
+                  />
+                </div>
+                <p class="mt-6 md:mt-8 font-semibold text-[18px]">
+                  Audit & Discovery
+                </p>
+                <p class="text-sm text-[#334155] mt-2">
+                  Comprehensive assessment
+                </p>
+              </div>
+
+              <div class="flex flex-col items-center reveal delay-2">
+                <div
+                  class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-[#0A142F] to-[#2E5F94] grid place-items-center shadow-xl overflow-hidden"
+                >
+                  <img
+                    src="img/implement.png"
+                    alt="Implement & Deploy"
+                    class="w-1/2 h-1/2 object-contain"
+                  />
+                </div>
+                <p class="mt-6 md:mt-8 font-semibold text-[18px]">
+                  Implement & Deploy
+                </p>
+                <p class="text-sm text-[#334155] mt-2">Strategic execution</p>
+              </div>
+
+              <div class="flex flex-col items-center reveal delay-3">
+                <div
+                  class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-[#0A142F] to-[#2E5F94] grid place-items-center shadow-xl overflow-hidden"
+                >
+                  <img
+                    src="img/analytics.png"
+                    alt="Real-time Analytics"
+                    class="w-1/2 h-1/2 object-contain"
+                  />
+                </div>
+                <p class="mt-6 md:mt-8 font-semibold text-[18px]">
+                  Real-time Analytics
+                </p>
+                <p class="text-sm text-[#334155] mt-2">Continuous monitoring</p>
+              </div>
+
+              <div class="flex flex-col items-center reveal">
+                <div
+                  class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-[#0A142F] to-[#2E5F94] grid place-items-center shadow-xl overflow-hidden"
+                >
+                  <img
+                    src="img/optimization.png"
+                    alt="Optimization"
+                    class="w-1/2 h-1/2 object-contain"
+                  />
+                </div>
+                <p class="mt-6 md:mt-8 font-semibold text-[18px]">
+                  Optimization
+                </p>
+                <p class="text-sm text-[#334155] mt-2">Performance tuning</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="section-2"
+        class="relative min-h-screen text-white font-['Plus_Jakarta_Sans'] overflow-hidden section-light snap-section"
+        data-cursor-bg="dark"
+        style="
+          background-image: url('img/bg.sc6.png');
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+        "
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-[#070f26]/85 via-[#070f26]/75 to-[#070f26]/90"
+        ></div>
+
+        <div
+          class="relative z-10 max-w-[1200px] mx-auto px-6 pt-[100px] pb-[80px] md:pt-[140px] md:pb-[120px]"
+        >
+          <div class="text-center mb-16 md:mb-32">
+            <h2
+              class="font-['MuseoModerno'] font-bold text-white text-[32px] md:text-[56px] leading-tight"
+            >
+              Our Values – <span class="text-[#3bb6ff]">SPIRIT</span>
+            </h2>
+            <p
+              class="font-light text-white/85 max-w-[900px] mx-auto mt-6 md:mt-8 leading-relaxed text-[16px] md:text-[20px]"
+            >
+              SPIRIT represents the core values that define Teknokom's work
+              culture in providing secure, reliable, and value-driven technology
+              solutions.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+            <div
+              class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 md:p-10 hover:bg-white/15 transition group"
+            >
+              <div class="flex items-start gap-4 md:gap-5 mb-4 md:mb-6">
+                <div
+                  class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl bg-[#0b1d3a] group-hover:bg-[#2E5F94] transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 md:w-6 md:h-6 text-[#3bb6ff]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v8m-4-4h8"
+                    />
+                  </svg>
+                </div>
+                <h3 class="font-['Inter'] text-[24px] md:text-[28px] font-bold">
+                  <span class="text-[#3bb6ff]">S</span> - Simplify
+                </h3>
+              </div>
+              <p
+                class="text-[15px] md:text-[17px] text-white/80 leading-relaxed"
+              >
+                Reducing complexity in secure IT operations.
+              </p>
+            </div>
+
+            <div
+              class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 md:p-10 hover:bg-white/15 transition group"
+            >
+              <div class="flex items-start gap-4 md:gap-5 mb-4 md:mb-6">
+                <div
+                  class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl bg-[#0b1d3a] group-hover:bg-[#2E5F94] transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 md:w-6 md:h-6 text-[#3bb6ff]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 3v18h18M9 17V9m4 8V5m4 12v-6"
+                    />
+                  </svg>
+                </div>
+                <h3 class="font-['Inter'] text-[24px] md:text-[28px] font-bold">
+                  <span class="text-[#3bb6ff]">P</span> - Perform
+                </h3>
+              </div>
+              <p
+                class="text-[15px] md:text-[17px] text-white/80 leading-relaxed"
+              >
+                Delivering measurable and reliable outcomes.
+              </p>
+            </div>
+
+            <div
+              class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 md:p-10 hover:bg-white/15 transition group"
+            >
+              <div class="flex items-start gap-4 md:gap-5 mb-4 md:mb-6">
+                <div
+                  class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl bg-[#0b1d3a] group-hover:bg-[#2E5F94] transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 md:w-6 md:h-6 text-[#3bb6ff]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 3l7 4v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="font-['Inter'] text-[24px] md:text-[28px] font-bold">
+                  <span class="text-[#3bb6ff]">I</span> - Integrity
+                </h3>
+              </div>
+              <p
+                class="text-[15px] md:text-[17px] text-white/80 leading-relaxed"
+              >
+                Trust through transparency and accountability.
+              </p>
+            </div>
+
+            <div
+              class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 md:p-10 hover:bg-white/15 transition group"
+            >
+              <div class="flex items-start gap-4 md:gap-5 mb-4 md:mb-6">
+                <div
+                  class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl bg-[#0b1d3a] group-hover:bg-[#2E5F94] transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 md:w-6 md:h-6 text-[#3bb6ff]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="font-['Inter'] text-[24px] md:text-[28px] font-bold">
+                  <span class="text-[#3bb6ff]">R</span> - Reliable
+                </h3>
+              </div>
+              <p
+                class="text-[15px] md:text-[17px] text-white/80 leading-relaxed"
+              >
+                Consistent services with zero compromise.
+              </p>
+            </div>
+
+            <div
+              class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 md:p-10 hover:bg-white/15 transition group"
+            >
+              <div class="flex items-start gap-4 md:gap-5 mb-4 md:mb-6">
+                <div
+                  class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl bg-[#0b1d3a] group-hover:bg-[#2E5F94] transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 md:w-6 md:h-6 text-[#3bb6ff]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 3a6 6 0 00-3 11.25V17h6v-2.75A6 6 0 0012 3z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="font-['Inter'] text-[24px] md:text-[28px] font-bold">
+                  <span class="text-[#3bb6ff]">I</span> - Innovate
+                </h3>
+              </div>
+              <p
+                class="text-[15px] md:text-[17px] text-white/80 leading-relaxed"
+              >
+                Advancing security through innovation.
+              </p>
+            </div>
+
+            <div
+              class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 md:p-10 hover:bg-white/15 transition group"
+            >
+              <div class="flex items-start gap-4 md:gap-5 mb-4 md:mb-6">
+                <div
+                  class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl bg-[#0b1d3a] group-hover:bg-[#2E5F94] transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 md:w-6 md:h-6 text-[#3bb6ff]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 20h5v-2a4 4 0 00-4-4h-1M7 20H2v-2a4 4 0 014-4h1m5-4a4 4 0 100-8 4 4 0 000 8z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="font-['Inter'] text-[24px] md:text-[28px] font-bold">
+                  <span class="text-[#3bb6ff]">T</span> - Together
+                </h3>
+              </div>
+              <p
+                class="text-[15px] md:text-[17px] text-white/80 leading-relaxed"
+              >
+                Collaboration that drives resilience.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="section-2"
+        class="relative py-20 md:py-32 bg-gradient-to-b from-slate-100 to-slate-200 overflow-hidden section-dark snap-section"
+        data-cursor-bg="light"
+      >
+        <img
+          src="img/peta.png"
+          alt="Map Background"
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[760px] opacity-25 blur-[1px] pointer-events-none"
+        />
+
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+            <div
+              class="bg-white rounded-3xl p-8 md:p-12 text-center shadow-2xl border-2 border-[#0B1F3B]/10 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(11,31,59,0.25)] transition"
+            >
+              <div class="mb-4 md:mb-6">
+                <div
+                  class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-[#0A142F] to-[#2E5F94] flex items-center justify-center mx-auto"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-10 h-10 md:w-12 md:h-12 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="9" cy="7" r="3" />
+                    <circle cx="17" cy="7" r="3" />
+                    <path d="M3 21c0-3.3 3-6 6-6" />
+                    <path d="M21 21c0-3.3-3-6-6-6" />
+                  </svg>
+                </div>
+              </div>
+              <p class="text-3xl md:text-4xl font-extrabold text-[#0B1F3B]">
+                20+
+              </p>
+              <p class="mt-2 md:mt-3 text-sm text-[#334155] font-medium">
+                Active Clients
+              </p>
+            </div>
+
+            <div
+              class="bg-white rounded-3xl p-8 md:p-12 text-center shadow-2xl border-2 border-[#0B1F3B]/10 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(11,31,59,0.25)] transition"
+            >
+              <div class="mb-4 md:mb-6">
+                <div
+                  class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-[#0A142F] to-[#2E5F94] flex items-center justify-center mx-auto"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-10 h-10 md:w-12 md:h-12 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="7" r="3" />
+                    <path d="M5.5 21c0-3.6 3.2-6.5 6.5-6.5S18.5 17.4 18.5 21" />
+                  </svg>
+                </div>
+              </div>
+              <p class="text-3xl md:text-4xl font-extrabold text-[#0B1F3B]">
+                50+
+              </p>
+              <p class="mt-2 md:mt-3 text-sm text-[#334155] font-medium">
+                Total Employees
+              </p>
+            </div>
+
+            <div
+              class="bg-white rounded-3xl p-8 md:p-12 text-center shadow-2xl border-2 border-[#0B1F3B]/10 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(11,31,59,0.25)] transition"
+            >
+              <div class="mb-4 md:mb-6">
+                <div
+                  class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-[#0A142F] to-[#2E5F94] flex items-center justify-center mx-auto"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-10 h-10 md:w-12 md:h-12 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <path d="M8 12l3 3 5-6" />
+                  </svg>
+                </div>
+              </div>
+              <p class="text-3xl md:text-4xl font-extrabold text-[#0B1F3B]">
+                100+
+              </p>
+              <p class="mt-2 md:mt-3 text-sm text-[#334155] font-medium">
+                Clients Served
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="section-2"
+        class="relative bg-gradient-to-b from-[#eef4fb] to-[#e2ecf7] pt-20 pb-16 md:pt-32 md:pb-28 section-light snap-section"
+        data-cursor-bg="dark"
+      >
+        <div class="absolute inset-0 pointer-events-none">
+          <div
+            class="absolute top-0 left-[-20%] w-[40%] h-full bg-gradient-to-r from-transparent via-[#10315F]/10 to-transparent animate-scan"
+          ></div>
+        </div>
+
+        <div
+          class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-12 md:gap-20 items-center"
+        >
+          <div
+            class="map-box reveal-left relative w-full h-[300px] md:h-[450px] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/40"
+          >
+            <iframe
+              class="w-full h-full border-0"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.368560037142!2d106.7972!3d-6.2149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f14d30000001%3A0x6d1b1b1b1b1b1b1b!2sSTC%20Senayan!5e0!3m2!1sen!2sid!4v1620000000000!5m2!1sen!2sid"
+            ></iframe>
+            <div
+              class="absolute inset-0 pointer-events-none bg-blue-500/5"
+            ></div>
+          </div>
+
+          <div class="reveal-right">
+            <h2
+              class="text-[32px] md:text-[46px] font-extrabold text-[#0b2c4a] mb-8 md:mb-12"
+            >
+              Contact Us
+            </h2>
+
+            <div class="space-y-6 md:space-y-8 text-[#0b2c4a]">
+              <div class="flex gap-4 md:gap-5 items-start contact-item">
+                <span class="text-2xl">📍</span>
+                <p class="text-[16px] md:text-[17px] leading-relaxed">
+                  Gd. STC Senayan Lt.2 Ruang 89 Jl. Asia Afrika, Jakarta Pusat
+                  10270
+                </p>
+              </div>
+
+              <div class="flex gap-4 md:gap-5 items-center contact-item">
+                <span class="text-2xl">📞</span>
+                <p class="text-[16px] md:text-[17px]">+62 (21) 22580028</p>
+              </div>
+
+              <div class="flex gap-4 md:gap-5 items-center contact-item">
+                <span class="text-2xl">✉️</span>
+                <p class="text-[16px] md:text-[17px]">
+                  sovian@teknokomindo.com
+                </p>
+              </div>
+
+              <div class="flex gap-4 md:gap-5 items-center contact-item">
+                <span class="text-2xl">📠</span>
+                <p class="text-[16px] md:text-[17px]">+62 (21) 22580029</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-gradient-to-b from-[#061630] to-[#020b1e] text-white py-10 md:py-12"
+    >
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <img
+          src="img/logop.png"
+          alt="PT. Mahaka Teknokom Solusindo"
+          class="mx-auto mb-6 md:mb-8 w-32 md:w-40 opacity-90"
+        />
+
+        <p
+          class="max-w-3xl mx-auto text-[14px] md:text-[15px] leading-relaxed opacity-75 mb-8 md:mb-10"
+        >
+          Helping organizations execute their digital strategy through reliable,
+          professional, and secure IT Managed Services.
         </p>
-        <p>
-          Founded in 2019, our company has grown into a trusted partner for
-          mission-critical industries that cannot tolerate failure, such
-          as banking and multifinance sectors.
-        </p>
+
+        <div class="border-t border-white/20 pt-8 text-xs opacity-60">
+          © 2025 PT. Mahaka Teknokom Solusindo. All Rights Reserved.
+        </div>
       </div>
-    </div>
-  
-    <!-- RIGHT -->
-    <div class="about-right">
-      <h4>Our Core Services</h4>
-      <ul>
-        <li>
-          <b>Security</b>
-          <span>
-            Closing security gaps through Vulnerability Assessment<br />
-            Proactive Antivirus protection (Endpoint Protection)<br />
-            Server Hardening to ensure system resilience
-          </span>
-        </li>
-  
-        <li>
-          <b>Managed Services</b>
-          <span>
-            End-to-end management of our clients’ daily IT operations
-          </span>
-        </li>
-      </ul>
-    </div>
-  
-  
-  <div class="about-bottom">
-    <h4>Why We Are Different</h4>
-  
-    <div class="about-bottom-text">
-      <p>
-        We translate complex technical language into business-driven
-        solutions that management can clearly understand.
-      </p>
-      <p>
-        Our approach is human-centric, while our technical execution
-        meets enterprise-grade standards.
-      </p>
-    </div>
-  </div>
-</div>
-  
-    </section>
+    </footer>
+
+    <script>
+      /* ===== NAVIGATION LOGIC REVISED ===== */
+      (function () {
+        var navbar = document.querySelector("header");
+        var navLinks = document.querySelectorAll(".nav-link");
+        var indicator = document.getElementById("navIndicator");
+        var sections = document.querySelectorAll("section");
+
+        var activeLink = null;
+
+        function moveIndicator(el) {
+          if (!el) return;
+          var rect = el.getBoundingClientRect();
+          var parentRect = el.parentElement.getBoundingClientRect();
+          var extra = 18;
+
+          indicator.style.width = rect.width + extra + "px";
+          indicator.style.left = rect.left - parentRect.left - extra / 2 + "px";
+        }
+
+        // Fungsi deteksi tema menggunakan scroll manual (lebih akurat & cepat)
+        function updateTheme() {
+          var scrollPos = window.scrollY + 80; // Koordinat navbar
+
+          sections.forEach(function (sec) {
+            var top = sec.offsetTop;
+            var height = sec.offsetHeight;
+
+            if (scrollPos >= top && scrollPos < top + height) {
+              if (sec.classList.contains("section-light")) {
+                navbar.classList.add("nav-dark");
+                navbar.classList.remove("nav-light");
+              } else {
+                navbar.classList.add("nav-light");
+                navbar.classList.remove("nav-dark");
+              }
+
+              // Update Active Link State
+              var id = sec.id;
+              var link = document.querySelector(
+                '.nav-link[href*="' + id + '"]'
+              );
+              if (link) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                link.classList.add("active");
+                activeLink = link;
+                moveIndicator(link);
+              }
+            }
+          });
+        }
+
+        navLinks.forEach(function (link) {
+          link.addEventListener("mouseenter", function () {
+            moveIndicator(link);
+          });
+          link.addEventListener("mouseleave", function () {
+            if (activeLink) moveIndicator(activeLink);
+          });
+        });
+
+        window.addEventListener("scroll", updateTheme);
+        window.addEventListener("DOMContentLoaded", updateTheme);
+        window.addEventListener("load", updateTheme);
+
+        // Magnetic effect for links
+        document.querySelectorAll(".magnetic").forEach(function (el) {
+          el.addEventListener("mousemove", function (e) {
+            var rect = el.getBoundingClientRect();
+            var x = e.clientX - rect.left - rect.width / 2;
+            var y = e.clientY - rect.top - rect.height / 2;
+            el.style.transform =
+              "translate(" + x * 0.25 + "px, " + y * 0.25 + "px)";
+          });
+          el.addEventListener("mouseleave", function () {
+            el.style.transform = "translate(0,0)";
+          });
+        });
+      })();
+
+      /* ===== TEXT REVEAL ===== */
+      (function () {
+        var revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      })();
+
+      /* ===== CUSTOM CURSOR ===== */
+      (function () {
+        var dot = document.getElementById("cursor-dot");
+        var ring = document.getElementById("cursor-ring");
+        var mx = innerWidth / 2,
+          my = innerHeight / 2;
+        var rx = mx,
+          ry = my;
+
+        window.addEventListener("mousemove", function (e) {
+          mx = e.clientX;
+          my = e.clientY;
+          dot.style.left = mx + "px";
+          dot.style.top = my + "px";
+        });
+
+        (function loop() {
+          rx += (mx - rx) * 0.16;
+          ry += (my - ry) * 0.16;
+          ring.style.left = rx + "px";
+          ring.style.top = ry + "px";
+          requestAnimationFrame(loop);
+        })();
+
+        document.querySelectorAll("a,button,.magnetic").forEach(function (el) {
+          el.addEventListener("mouseenter", function () {
+            document.body.classList.add("cursor-hover");
+          });
+          el.addEventListener("mouseleave", function () {
+            document.body.classList.remove("cursor-hover");
+          });
+        });
+      })();
+
+      /* ===== MOBILE MENU ===== */
+      (() => {
+        const btn = document.getElementById("mobileMenuBtn");
+        const overlay = document.getElementById("mobileMenuOverlay");
+        const bar1 = document.getElementById("bar1");
+        const bar2 = document.getElementById("bar2");
+        const bar3 = document.getElementById("bar3");
+        let isOpen = false;
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isOpen = !isOpen;
+          if (isOpen) {
+            overlay.classList.replace("opacity-0", "opacity-100");
+            overlay.classList.replace("scale-95", "scale-100");
+            overlay.classList.remove("pointer-events-none");
+            bar1.classList.add("rotate-45", "translate-y-2");
+            bar2.classList.add("opacity-0");
+            bar3.classList.add("-rotate-45", "-translate-y-2");
+          } else {
+            overlay.classList.replace("opacity-100", "opacity-0");
+            overlay.classList.replace("scale-100", "scale-95");
+            overlay.classList.add("pointer-events-none");
+            bar1.classList.remove("rotate-45", "translate-y-2");
+            bar2.classList.remove("opacity-0");
+            bar3.classList.remove("-rotate-45", "-translate-y-2");
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
