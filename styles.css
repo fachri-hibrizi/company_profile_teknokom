@@ -652,6 +652,60 @@ body {
 }
 
 /* ===== CONTACT SECTION ===== */
+#contactForm input,
+#contactForm textarea {
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+#contactForm button {
+  width: 100%;
+  min-height: 54px;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  outline: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #0a142f, #2e5f94);
+  color: white;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#contactForm button::before,
+#contactForm button::after {
+  display: none;
+}
+
+#contactForm button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(46, 95, 148, 0.28);
+}
+
+#contactForm button:disabled {
+  opacity: 0.65;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  #contact {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  #contact > section > div {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  #contact h2 {
+    font-size: 2.5rem;
+  }
+
+  #contact .map-box {
+    height: 280px;
+  }
+}
+
 .contact-item {
   transition: all 0.3s ease;
 }

@@ -2355,7 +2355,7 @@
       const contactForm = document.getElementById("contactForm");
       const contactStatus = document.getElementById("contactStatus");
       const contactSubmitText = document.getElementById("contactSubmitText");
-      const gasUrl = "https://script.google.com/macros/s/AKfycbzLLz8Xs8Jpp1Ayve8qhj3_r7WFOgq2ch_-4bt3lLnWeik3IWZFL2DfTFjEvQOHhsMw/exec";
+      const gasUrl = "https://script.google.com/macros/s/AKfycbwhwYMv0PSuHkRzB9TKFV4t7CneK4QE7mc6q0ZGwxvnCA9isge8O7pNWSKFg5Oufo1o/exec";
 
       contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -2364,11 +2364,13 @@
           return;
         }
         contactSubmitText.textContent = "Mengirim...";
+        contactForm.querySelector("button").disabled = true;
         contactStatus.textContent = "";
         try {
-          const response = await fetch(gasUrl, {
+          await fetch(gasUrl, {
             method: "POST",
             mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
           });
           contactForm.reset();
