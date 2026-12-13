@@ -2288,9 +2288,24 @@
               ></div>
             </div>
             <div class="reveal-right">
-              <h2 class="text-5xl font-bold text-[#0b2c4a] mb-10">
+              <h2 class="text-5xl font-bold text-[#0b2c4a] mb-4">
                 Contact Us
               </h2>
+              <p class="text-[#45617b] mb-8 max-w-lg">
+                Sampaikan kebutuhan keamanan digital bisnis Anda. Tim kami akan menghubungi Anda.
+              </p>
+              <form id="contactForm" class="space-y-4 mb-10" novalidate>
+                <input name="nama" required type="text" placeholder="Nama lengkap"
+                  class="w-full rounded-xl border border-[#b9cbe0] bg-white/80 px-5 py-4 text-[#0b2c4a] outline-none transition focus:border-[#2e5f94] focus:ring-2 focus:ring-[#2e5f94]/20" />
+                <input name="email" required type="email" placeholder="Email aktif"
+                  class="w-full rounded-xl border border-[#b9cbe0] bg-white/80 px-5 py-4 text-[#0b2c4a] outline-none transition focus:border-[#2e5f94] focus:ring-2 focus:ring-[#2e5f94]/20" />
+                <textarea name="pesan" required rows="4" placeholder="Pesan Anda"
+                  class="w-full resize-none rounded-xl border border-[#b9cbe0] bg-white/80 px-5 py-4 text-[#0b2c4a] outline-none transition focus:border-[#2e5f94] focus:ring-2 focus:ring-[#2e5f94]/20"></textarea>
+                <button type="submit" class="!w-full !h-auto !rounded-xl !border-0 !bg-gradient-to-r !from-[#0a142f] !to-[#2e5f94] !px-6 !py-4 !text-sm !font-semibold !text-white">
+                  <span id="contactSubmitText">Kirim Pesan</span>
+                </button>
+                <p id="contactStatus" class="min-h-5 text-sm" role="status"></p>
+              </form>
               <div class="space-y-6 text-[#0b2c4a]">
                 <div class="flex gap-4 items-start contact-item">
                   <span class="text-2xl"> 📍 </span>
@@ -2337,6 +2352,36 @@
       </div>
     </footer>
     <script>
+      const contactForm = document.getElementById("contactForm");
+      const contactStatus = document.getElementById("contactStatus");
+      const contactSubmitText = document.getElementById("contactSubmitText");
+      const gasUrl = "https://script.google.com/macros/s/AKfycbzLLz8Xs8Jpp1Ayve8qhj3_r7WFOgq2ch_-4bt3lLnWeik3IWZFL2DfTFjEvQOHhsMw/exec";
+
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!contactForm.checkValidity()) {
+          contactForm.reportValidity();
+          return;
+        }
+        contactSubmitText.textContent = "Mengirim...";
+        contactStatus.textContent = "";
+        try {
+          const response = await fetch(gasUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+          });
+          contactForm.reset();
+          contactStatus.className = "min-h-5 text-sm text-green-700";
+          contactStatus.textContent = "Pesan berhasil dikirim. Terima kasih.";
+        } catch (error) {
+          contactStatus.className = "min-h-5 text-sm text-red-700";
+          contactStatus.textContent = "Pesan gagal dikirim. Coba lagi.";
+        } finally {
+          contactSubmitText.textContent = "Kirim Pesan";
+        }
+      });
+
       const logos = document.querySelectorAll(".client-logo");
       let current = 0;
 
