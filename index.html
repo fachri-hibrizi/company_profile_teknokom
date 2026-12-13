@@ -1329,6 +1329,33 @@
           transform: scale(1.08);
         }
       }
+      /* CONTACT FORM BUTTON OVERRIDE */
+      #contactForm button {
+        width: 100% !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        padding: 0 24px !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+        background: linear-gradient(90deg, #0a142f, #2e5f94) !important;
+        color: #fff !important;
+        font: 600 14px/1 Inter, sans-serif !important;
+        letter-spacing: normal !important;
+        box-shadow: 0 10px 25px rgba(10, 20, 47, 0.18) !important;
+        overflow: hidden !important;
+      }
+
+      #contactForm button::before,
+      #contactForm button::after {
+        content: none !important;
+        display: none !important;
+      }
+
+      #contactForm button:hover {
+        background: linear-gradient(90deg, #102452, #3973b0) !important;
+        box-shadow: 0 14px 30px rgba(46, 95, 148, 0.3) !important;
+        transform: translateY(-2px);
+      }
     </style>
   </head>
   <body class="font-sans overflow-x-hidden min-h-screen flex flex-col">
@@ -2355,7 +2382,7 @@
       const contactForm = document.getElementById("contactForm");
       const contactStatus = document.getElementById("contactStatus");
       const contactSubmitText = document.getElementById("contactSubmitText");
-      const gasUrl = "https://script.google.com/macros/s/AKfycbwhwYMv0PSuHkRzB9TKFV4t7CneK4QE7mc6q0ZGwxvnCA9isge8O7pNWSKFg5Oufo1o/exec";
+      const gasUrl = "https://script.google.com/macros/s/AKfycbzv5tcqkI8sRrSo8dhh8AEWBNLatBCPPIC1Z9bGY6O_Dl6zv2H4e2tHnswG-2lFNsK5/exec";
 
       contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
